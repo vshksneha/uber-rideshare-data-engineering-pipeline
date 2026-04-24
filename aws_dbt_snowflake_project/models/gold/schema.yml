@@ -1,0 +1,105 @@
+version: 2
+
+models:
+  - name: fact_trips
+    description: "Fact table for ride-share trips with dimensions for driver, rider, pickup/dropoff location, and time."
+    columns:
+      - name: trip_id
+        description: "Unique trip identifier"
+        tests: [not_null, unique]
+      - name: driver_id
+        description: "Reference to driver dimension"
+        tests: [not_null]
+      - name: rider_id
+        description: "Reference to rider dimension"
+        tests: [not_null]
+      - name: pickup_location_id
+        description: "Reference to pickup location or vehicle dimension"
+        tests: [not_null]
+      - name: dropoff_location_id
+        description: "Reference to dropoff location or vehicle dimension"
+      - name: trip_start_time
+        description: "Timestamp when the trip started"
+        tests: [not_null]
+      - name: trip_end_time
+        description: "Timestamp when the trip ended"
+      - name: fare_amount
+        description: "Actual fare charged for the trip"
+        tests: [not_null]
+      - name: trip_duration_minutes
+        description: "Duration of trip in minutes"
+        tests: [not_null]
+      - name: vehicle_type
+        description: "Type of vehicle"
+        tests:
+          - accepted_values:
+              values: ["Sedan", "SUV", "Van", "Luxury", "Economy", "Compact"]
+
+  - name: dim_drivers
+    description: "Driver dimension with tenure and response quality metrics."
+    columns:
+      - name: driver_id
+        description: "Unique driver identifier"
+        tests: [not_null, unique]
+      - name: driver_name
+        description: "Driver full name"
+        tests: [not_null]
+      - name: response_quality
+        description: "Quality band based on response rate"
+        tests:
+          - accepted_values:
+              values: ["VERY GOOD", "GOOD", "FAIR", "POOR"]
+
+  - name: dim_locations
+    description: "Vehicle/location dimension for analytics and route analysis."
+    columns:
+      - name: vehicle_id
+        description: "Unique vehicle identifier"
+        tests: [not_null, unique]
+      - name: vehicle_type
+        description: "Type of vehicle"
+        tests: [not_null]
+      - name: city
+        description: "City where the vehicle is based"
+        tests: [not_null]
+
+  - name: dim_time
+    description: "Time dimension with date, day, month, year, hour attributes."
+    columns:
+      - name: time_id
+        description: "Time key (YYYYMMDD_HH format)"
+        tests: [not_null, unique]
+      - name: date
+        description: "Calendar date"
+        tests: [not_null]
+      - name: hour
+        description: "Hour of the day (0-23)"
+        tests: [not_null]
+
+  - name: dim_riders
+    description: "Rider dimension with segmentation and trip history."
+    columns:
+      - name: rider_id
+        description: "Unique rider/customer identifier"
+        tests: [not_null, unique]
+      - name: rider_segment
+        description: "Customer segment based on fare behavior"
+        tests:
+          - accepted_values:
+              values: ["business", "frequent", "casual"]
+
+  - name: ride_metrics
+    description: "Pre-aggregated KPIs for operational analytics and dashboarding."
+    columns:
+      - name: driver_id
+        description: "Reference to driver"
+        tests: [not_null]
+      - name: vehicle_id
+        description: "Reference to vehicle"
+        tests: [not_null]
+      - name: trips_per_day
+        description: "Number of trips per driver per day"
+      - name: revenue_per_day
+        description: "Total revenue per driver per day"
+      - name: avg_fare_per_vehicle
+        description: "Average fare charged per vehicle"

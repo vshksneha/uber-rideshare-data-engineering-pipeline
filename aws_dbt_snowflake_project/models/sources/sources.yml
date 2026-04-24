@@ -1,0 +1,14 @@
+sources:
+  - name: staging
+    database: UBER
+    schema: staging
+    tables:
+      - name: trips
+        description: "Raw trip data from Uber rides"
+      - name: drivers
+        description: "Raw driver data"
+      - name: vehicles
+        description: "Raw vehicle/location data"
+
+# Source definitions anchor the raw staging data from AWS S3 in dbt.
+# CSV files (trips.csv, drivers.csv, vehicles.csv) are loaded into these Snowflake staging tables.

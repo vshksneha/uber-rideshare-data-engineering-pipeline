@@ -1,0 +1,14 @@
+[project]
+name = "uber-rideshare-dbt-pipeline"
+version = "1.0.0"
+description = "Production-ready dbt pipeline for Uber ride-share analytics on AWS S3, Snowflake, and dbt"
+readme = "README.md"
+requires-python = ">=3.12"
+authors = [{name = "Sneha", email = "sneha@datateam.com"}]
+contributors = [{name = "Sneha"}]
+keywords = ["dbt", "snowflake", "aws", "ride-share", "data-engineering"]
+dependencies = [
+    "dbt-core>=1.11.2",
+    "dbt-snowflake>=1.11.0",
+    "sqlfmt>=0.0.3",
+]
